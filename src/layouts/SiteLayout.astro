@@ -1,0 +1,61 @@
+---
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import '../styles/global.css';
+import { labels, links, type Language, type Page } from '../lib/site';
+
+interface Props {
+  lang: Language;
+  page?: Page;
+  detectLanguage?: boolean;
+}
+
+const { lang, page = 'home', detectLanguage = false } = Astro.props;
+const t = labels[lang];
+const title = page === 'home' ? `Martin Hájek — ${t.role.toLowerCase()}` : `${t[page]} — Martin Hájek`;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content={title} />
+    <link rel="alternate" hreflang="cs" href={`https://martinhajek.me${links.cs[page]}`} />
+    <link rel="alternate" hreflang="en" href={`https://martinhajek.me${links.en[page]}`} />
+    <title>{title}</title>
+    {detectLanguage && (
+      <script is:inline>
+        const preferred = (navigator.languages?.[0] || navigator.language || 'en').toLowerCase();
+        const locale = preferred.split('-')[0] === 'cs' ? 'cs' : 'en';
+        window.location.replace(`/${locale}/${window.location.search}${window.location.hash}`);
+      </script>
+    )}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.skip}</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="wordmark" href={links[lang].home} aria-label={`Martin Hájek — ${t.home}`}>
+          martin<span class="wordmark-surname">hajek</span><span class="wordmark-dot">.</span>me
+        </a>
+        <nav class="main-nav" aria-label={t.nav}>
+          {(['home', 'experience', 'contact'] as const).map((item) => (
+            <a href={links[lang][item]} aria-current={page === item ? 'page' : undefined}>{t[item]}</a>
+          ))}
+        </nav>
+        <nav class="language-switch" aria-label={t.language}>
+          <a href={links.cs[page]} lang="cs" aria-label="Čeština" aria-current={lang === 'cs' ? 'page' : undefined}>CZ</a>
+          <span aria-hidden="true">/</span>
+          <a href={links.en[page]} lang="en" aria-label="English" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer container">
+      <span>© {new Date().getFullYear()} Martin Hájek</span>
+      <span class="footer-role">{t.role}</span>
+    </footer>
+  </body>
+</html>

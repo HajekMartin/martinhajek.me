@@ -1,0 +1,95 @@
+---
+import type { Language } from '../lib/site';
+
+interface Props { lang: Language; }
+const { lang } = Astro.props;
+const copy = {
+  cs: {
+    label: 'Pracovní zkušenosti',
+    note: 'Zástupné údaje',
+    current: 'RRRR — současnost',
+    previous: 'RRRR — RRRR',
+    role: 'Název pozice',
+    company: 'Název společnosti',
+    description: 'Popis práce, projektů a odpovědností.',
+    results: 'Výsledky a konkrétní přínos.',
+  },
+  en: {
+    label: 'Work experience',
+    note: 'Placeholder details',
+    current: 'YYYY — present',
+    previous: 'YYYY — YYYY',
+    role: 'Role title',
+    company: 'Company name',
+    description: 'Work, projects, and responsibilities.',
+    results: 'Results and contributions.',
+  },
+}[lang];
+const entries = [copy.current, copy.previous, copy.previous];
+---
+
+<section class="experience-timeline" aria-label={copy.label}>
+  <div class="timeline-heading">
+    <h2>{copy.label}</h2>
+    <span class="placeholder-label">{copy.note}</span>
+  </div>
+  <ol class="timeline" role="list">
+    {entries.map((period, index) => (
+      <li class:list={['timeline-entry', { 'is-current': index === 0 }]}>
+        <div class="timeline-period">{period}</div>
+        <span class="timeline-marker" aria-hidden="true"></span>
+        <article class="timeline-content">
+          <h3>{copy.role}</h3>
+          <div class="timeline-company">{copy.company}</div>
+          <div class="timeline-description">
+            <p>{copy.description}</p>
+            <p>{copy.results}</p>
+          </div>
+        </article>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .experience-timeline { margin-top: 64px; }
+  .timeline-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+  .timeline-heading h2 { font-size: 24px; line-height: 32px; letter-spacing: -.5px; font-weight: 400; }
+  .placeholder-label { color: var(--muted); font-size: 13px; }
+  .timeline { margin: 44px 0 0; padding: 0; list-style: none; }
+  .timeline-entry { position: relative; display: grid; grid-template-columns: 196px 16px minmax(0, 1fr); column-gap: 36px; }
+  .timeline-entry:not(:last-child)::after { content: ''; position: absolute; top: 16px; bottom: -16px; left: 239px; width: 2px; background: var(--line); }
+  .timeline-period { padding-top: 4px; color: var(--muted); font-size: 16px; line-height: 26px; font-variant-numeric: tabular-nums; }
+  .is-current .timeline-period { color: var(--green); }
+  .timeline-marker { position: relative; z-index: 1; align-self: start; width: 14px; height: 14px; margin: 9px 1px 0; border: 2px solid #6c6c72; border-radius: 50%; background: var(--background); }
+  .is-current .timeline-marker { border-color: var(--green); background: var(--green); box-shadow: 0 0 0 5px #66e36f14; }
+  .timeline-content { min-width: 0; padding-bottom: 64px; }
+  .timeline-entry:last-child .timeline-content { padding-bottom: 0; }
+  .timeline-content h3 { margin: 0; color: var(--text); font-size: 28px; line-height: 34px; letter-spacing: -.7px; font-weight: 500; }
+  .timeline-company { margin-top: 9px; color: #bababd; font-size: 18px; line-height: 28px; }
+  .timeline-description { margin-top: 24px; }
+  .timeline-description p { margin: 0; color: var(--muted); font-size: 17px; line-height: 28px; }
+  .timeline-description p + p { margin-top: 4px; }
+
+  @media (max-width: 800px) {
+    .timeline-entry { grid-template-columns: 160px 16px minmax(0, 1fr); column-gap: 24px; }
+    .timeline-entry:not(:last-child)::after { left: 191px; }
+    .timeline-period { font-size: 14px; }
+  }
+
+  @media (max-width: 600px) {
+    .experience-timeline { margin-top: 44px; }
+    .timeline-heading { align-items: flex-start; flex-direction: column; gap: 8px; padding-bottom: 24px; }
+    .timeline-heading h2 { font-size: 22px; }
+    .timeline { margin-top: 32px; }
+    .timeline-entry { grid-template-columns: 16px minmax(0, 1fr); column-gap: 22px; }
+    .timeline-entry:not(:last-child)::after { left: 7px; top: 13px; bottom: -13px; }
+    .timeline-marker { grid-column: 1; grid-row: 1; margin-top: 6px; }
+    .timeline-period { grid-column: 2; grid-row: 1; padding-top: 0; font-size: 14px; line-height: 26px; }
+    .timeline-content { grid-column: 2; padding-top: 13px; padding-bottom: 48px; }
+    .timeline-content h3 { font-size: 25px; line-height: 32px; }
+    .timeline-company { font-size: 16px; margin-top: 6px; }
+    .timeline-description { margin-top: 18px; }
+    .timeline-description p { font-size: 16px; line-height: 26px; }
+  }
+</style>

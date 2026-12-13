@@ -1,0 +1,26 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ExperienceTimeline from '../../components/ExperienceTimeline.astro';
+import { labels, links, type Language, type Page } from '../../lib/site';
+
+export function getStaticPaths() {
+  return (['cs', 'en'] as const).flatMap((lang) =>
+    (['experience', 'contact'] as const).map((page) => ({
+      params: { lang, section: links[lang][page].split('/')[2] },
+      props: { lang, page },
+    })),
+  );
+}
+
+interface Props { lang: Language; page: Exclude<Page, 'home'>; }
+const { lang, page } = Astro.props;
+const t = labels[lang];
+---
+
+<SiteLayout lang={lang} page={page}>
+  <section class="subpage container">
+    <a class="back-link" href={links[lang].home}><span aria-hidden="true">←</span>{t.back}</a>
+    <h1>{t[page]}<span class="name-dot">.</span></h1>
+    {page === 'experience' ? <ExperienceTimeline lang={lang} /> : <p>{t.placeholder}</p>}
+  </section>
+</SiteLayout>
