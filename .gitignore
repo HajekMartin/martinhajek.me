@@ -4,4 +4,6 @@ dist/
 .wrangler/
 .env
 .env.*
+!.env.example
+wrangler.generated.json
 .DS_Store

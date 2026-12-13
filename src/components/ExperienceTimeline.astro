@@ -1,49 +1,30 @@
 ---
 import type { Language } from '../lib/site';
+import type { Experience } from '../lib/experiences';
 
-interface Props { lang: Language; }
-const { lang } = Astro.props;
+interface Props { lang: Language; entries: Experience[]; }
+const { lang, entries } = Astro.props;
 const copy = {
-  cs: {
-    label: 'Pracovní zkušenosti',
-    note: 'Zástupné údaje',
-    current: 'RRRR — současnost',
-    previous: 'RRRR — RRRR',
-    role: 'Název pozice',
-    company: 'Název společnosti',
-    description: 'Popis práce, projektů a odpovědností.',
-    results: 'Výsledky a konkrétní přínos.',
-  },
-  en: {
-    label: 'Work experience',
-    note: 'Placeholder details',
-    current: 'YYYY — present',
-    previous: 'YYYY — YYYY',
-    role: 'Role title',
-    company: 'Company name',
-    description: 'Work, projects, and responsibilities.',
-    results: 'Results and contributions.',
-  },
+  cs: { label: 'Pracovní zkušenosti', present: 'současnost' },
+  en: { label: 'Work experience', present: 'present' },
 }[lang];
-const entries = [copy.current, copy.previous, copy.previous];
 ---
 
 <section class="experience-timeline" aria-label={copy.label}>
   <div class="timeline-heading">
     <h2>{copy.label}</h2>
-    <span class="placeholder-label">{copy.note}</span>
+    <a class="source-link" href="https://cz.linkedin.com/in/hajek-martin/en">LinkedIn ↗</a>
   </div>
   <ol class="timeline" role="list">
-    {entries.map((period, index) => (
-      <li class:list={['timeline-entry', { 'is-current': index === 0 }]}>
-        <div class="timeline-period">{period}</div>
+    {entries.map((entry) => (
+      <li class:list={['timeline-entry', { 'is-current': entry.endDate === null }]}>
+        <div class="timeline-period">{entry.startDate.split('-').reverse().join('/')} — {entry.endDate ? entry.endDate.split('-').reverse().join('/') : copy.present}</div>
         <span class="timeline-marker" aria-hidden="true"></span>
         <article class="timeline-content">
-          <h3>{copy.role}</h3>
-          <div class="timeline-company">{copy.company}</div>
+          <h3>{entry.role}</h3>
+          <div class="timeline-company">{entry.company}</div>
           <div class="timeline-description">
-            <p>{copy.description}</p>
-            <p>{copy.results}</p>
+            {entry.description.map((paragraph) => <p>{paragraph}</p>)}
           </div>
         </article>
       </li>
@@ -55,7 +36,8 @@ const entries = [copy.current, copy.previous, copy.previous];
   .experience-timeline { margin-top: 64px; }
   .timeline-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
   .timeline-heading h2 { font-size: 24px; line-height: 32px; letter-spacing: -.5px; font-weight: 400; }
-  .placeholder-label { color: var(--muted); font-size: 13px; }
+  .source-link { color: var(--muted); font-size: 13px; text-decoration: none; }
+  .source-link:hover { color: var(--green); }
   .timeline { margin: 44px 0 0; padding: 0; list-style: none; }
   .timeline-entry { position: relative; display: grid; grid-template-columns: 196px 16px minmax(0, 1fr); column-gap: 36px; }
   .timeline-entry:not(:last-child)::after { content: ''; position: absolute; top: 16px; bottom: -16px; left: 239px; width: 2px; background: var(--line); }

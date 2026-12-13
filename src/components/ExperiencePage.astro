@@ -1,0 +1,21 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ExperienceTimeline from './ExperienceTimeline.astro';
+import type { Experience } from '../lib/experiences';
+import { labels, links, type Language } from '../lib/site';
+
+interface Props { lang: Language; entries: Experience[]; unavailable: boolean; }
+const { lang, entries, unavailable } = Astro.props;
+const t = labels[lang];
+const message = unavailable
+  ? (lang === 'cs' ? 'Zkušenosti se nyní nepodařilo načíst. Zkuste to prosím později.' : 'Experience could not be loaded. Please try again later.')
+  : (lang === 'cs' ? 'Pracovní zkušenosti zatím nejsou zveřejněné.' : 'Work experience has not been published yet.');
+---
+
+<SiteLayout lang={lang} page="experience">
+  <section class="subpage container">
+    <a class="back-link" href={links[lang].home}><span aria-hidden="true">←</span>{t.back}</a>
+    <h1>{t.experience}<span class="name-dot">.</span></h1>
+    {entries.length ? <ExperienceTimeline lang={lang} entries={entries} /> : <p>{message}</p>}
+  </section>
+</SiteLayout>

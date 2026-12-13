@@ -1,0 +1,12 @@
+---
+import ExperiencePage from '../../components/ExperiencePage.astro';
+import { getExperiencePageData } from '../../lib/experiences';
+import { env } from 'cloudflare:workers';
+export const prerender = false;
+const data = await getExperiencePageData(env.martinhajek_me, 'en');
+Astro.response.status = data.unavailable ? 503 : 200;
+Astro.response.headers.set('Cache-Control', 'no-store');
+if (data.unavailable) console.error('Unable to load work experiences from D1.');
+---
+
+<ExperiencePage lang="en" {...data} />
