@@ -18,7 +18,24 @@ const t = labels[lang];
 <SiteLayout lang={lang} page="contact">
   <section class="subpage container">
     <a class="back-link" href={links[lang].home}><span aria-hidden="true">←</span>{t.back}</a>
-    <h1>{t.contact}</h1>
+    <div class="contact-header">
+      <h1>{t.contact}</h1>
+      <div class="contact-art" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
     <Contact lang={lang} />
   </section>
 </SiteLayout>
+
+<style>
+  .contact-header { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+  .contact-art { position: relative; flex: 0 0 190px; height: 110px; }
+  .contact-art span { position: absolute; width: 68px; height: 68px; border-radius: 18px; transform: rotate(-12deg); }
+  .contact-art span:nth-child(1) { left: 16px; top: 28px; background: #347b4a; }
+  .contact-art span:nth-child(2) { left: 62px; top: 8px; background: #bccc53; }
+  .contact-art span:nth-child(3) { left: 105px; top: 32px; background: #3c8d90; }
+  @media (max-width: 700px) {
+    .contact-header { position: relative; display: block; }
+    .contact-header h1 { padding-right: 90px; }
+    .contact-art { position: absolute; right: 0; top: 0; width: 190px; transform: scale(.45); transform-origin: top right; }
+  }
+</style>

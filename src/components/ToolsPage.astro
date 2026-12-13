@@ -13,8 +13,10 @@ const copy = lang === 'cs'
 <SiteLayout lang={lang} page="stack">
   <section class="subpage container">
     <a class="back-link" href={links[lang].home}><span aria-hidden="true">←</span>{t.back}</a>
-    <h1>{t.stack}</h1>
-    <p class="tools-intro">{copy.intro}</p>
+    <div class="tools-header">
+      <div><h1>{t.stack}</h1><p class="tools-intro">{copy.intro}</p></div>
+      <div class="tools-art" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    </div>
     {unavailable ? <p>{copy.error}</p> : (
       <div class="tools-section">
         {items.length ? (
@@ -32,17 +34,24 @@ const copy = lang === 'cs'
   </section>
 </SiteLayout>
 <style>
-  .tools-intro { max-width: 700px; margin-bottom: 64px; }
+  .tools-header { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-bottom: 64px; overflow: hidden; }
+  .tools-intro { max-width: 700px; }
+  .tools-art { position: relative; flex: 0 0 190px; height: 130px; }
+  .tools-art span { position: absolute; width: 60px; height: 60px; border-radius: 16px; transform: rotate(-12deg); }
+  .tools-art span:nth-child(1) { left: 10px; top: 34px; background: #347b4a; }
+  .tools-art span:nth-child(2) { left: 54px; top: 12px; background: #bccc53; }
+  .tools-art span:nth-child(3) { left: 92px; top: 42px; background: #3c8d90; }
+  .tools-art span:nth-child(4) { left: 56px; top: 62px; background: #74bf69; }
   .tools-section { max-width: 760px; padding-bottom: 48px; border-top: 1px solid var(--line); }
   .tools-list { list-style: none; padding: 0; margin: 0; }
   .tools-list li { border-bottom: 1px solid var(--line); }
-  .tool { display: flex; align-items: center; gap: 16px; min-height: 68px; padding: 14px 12px; transition: background 150ms ease; }
+  .tool { display: flex; align-items: center; gap: 20px; min-height: 76px; padding: 16px 14px; transition: background 150ms ease; }
   .tool:hover { background: var(--surface); }
-  .tool-icon { display: grid; place-items: center; flex: 0 0 32px; height: 32px; }
-  .tool-icon img { display: block; width: 28px; height: 28px; object-fit: contain; }
+  .tool-icon { display: grid; place-items: center; flex: 0 0 40px; height: 40px; }
+  .tool-icon img { display: block; width: 34px; height: 34px; object-fit: contain; }
   .tool-icon-fallback { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid #777; border-radius: 6px; font-size: 15px; font-weight: 600; }
   .tool-name { font-size: 20px; font-weight: 500; letter-spacing: -.02em; overflow-wrap: anywhere; }
   .tool-arrow { margin-left: auto; color: var(--muted); font-size: 20px; }
   .tool:hover .tool-arrow { color: var(--green); }
-  @media (max-width: 700px) { .tools-intro { margin-bottom: 40px; } }
+  @media (max-width: 700px) { .tools-header { position: relative; display: block; margin-bottom: 40px; } .tools-header h1 { padding-right: 90px; } .tools-art { position: absolute; right: 0; top: 0; width: 190px; transform: scale(.45); transform-origin: top right; } .tool { gap: 14px; padding-inline: 8px; } }
 </style>

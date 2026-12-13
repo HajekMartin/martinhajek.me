@@ -1,0 +1,23 @@
+INSERT INTO tools (id, name, category, url, logo_path, sort_order) VALUES
+  ('sap', 'SAP', 'technology', 'https://www.sap.com/', '/icons/sap.svg', 260),
+  ('csharp', 'C#', 'technology', 'https://learn.microsoft.com/dotnet/csharp/', '/icons/csharp.svg', 270),
+  ('aspnetcore', 'ASP.NET Core', 'technology', 'https://dotnet.microsoft.com/apps/aspnet', '/icons/dotnet.svg', 280),
+  ('efcore', 'Entity Framework Core', 'technology', 'https://learn.microsoft.com/ef/core/', '/icons/dotnet.svg', 290),
+  ('java', 'Java', 'technology', 'https://www.java.com/', '/icons/java.svg', 300),
+  ('react', 'React', 'technology', 'https://react.dev/', '/icons/react.svg', 310),
+  ('angular', 'Angular', 'technology', 'https://angular.dev/', '/icons/angular.svg', 320),
+  ('vue', 'Vue.js', 'technology', 'https://vuejs.org/', '/icons/vuedotjs.svg', 330),
+  ('nextjs', 'Next.js', 'technology', 'https://nextjs.org/', '/icons/nextdotjs.svg', 340),
+  ('tailwindcss', 'Tailwind CSS', 'technology', 'https://tailwindcss.com/', '/icons/tailwindcss.svg', 350),
+  ('mongodb', 'MongoDB', 'technology', 'https://www.mongodb.com/', '/icons/mongodb.svg', 360),
+  ('dynamodb', 'Amazon DynamoDB', 'technology', 'https://aws.amazon.com/dynamodb/', '/icons/dynamodb.svg', 370),
+  ('git', 'Git', 'technology', 'https://git-scm.com/', '/icons/git.svg', 380),
+  ('nginx', 'Nginx', 'technology', 'https://nginx.org/', '/icons/nginx.svg', 390),
+  ('iis', 'IIS', 'technology', 'https://www.iis.net/', '/icons/windows.svg', 400),
+  ('keycloak', 'Keycloak', 'technology', 'https://www.keycloak.org/', '/icons/keycloak.svg', 410),
+  ('openiddict', 'OpenIddict', 'technology', 'https://openiddict.com/', NULL, 420),
+  ('swagger', 'OpenAPI / Swagger', 'technology', 'https://swagger.io/', '/icons/swagger.svg', 430),
+  ('langchain', 'LangChain', 'technology', 'https://www.langchain.com/', '/icons/langchain.svg', 440),
+  ('langgraph', 'LangGraph', 'technology', 'https://www.langchain.com/langgraph', '/icons/langgraph.svg', 450),
+  ('smolagents', 'smolagents', 'technology', 'https://huggingface.co/docs/smolagents/', '/icons/huggingface.svg', 460)
+ON CONFLICT(id) DO NOTHING;
