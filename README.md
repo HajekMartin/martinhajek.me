@@ -10,7 +10,7 @@ The site is available in Czech and English. The root URL selects a language base
 
 - Astro and TypeScript.
 - Cloudflare Workers for deployment and server-side rendering of experience pages.
-- Cloudflare D1 for work experience and its Czech and English translations.
+- Cloudflare D1 for work experience, translations, tools, and their icons.
 - Wrangler for configuration, database migrations, and deployment.
 
 The home and contact pages are generated at build time. Experience and tools are loaded from D1 on each request, so content changes do not require a new build. The contact form does not send messages yet.
@@ -45,10 +45,40 @@ Local development uses a separate database in `.wrangler/state`. The Czech versi
 
 The database schema is defined by numbered SQL migrations in `migrations/`. Wrangler applies them in order and records them in the `d1_migrations` table.
 
-- `0001_work_experiences.sql` creates the experience and translation tables.
-- `0002_import_linkedin_experiences.sql` imports the initial LinkedIn experience data once.
-- `0003_tools.sql` creates the tools collection and imports the initial entries.
-- `0004_more_tools.sql` adds more tools and updates the initial categories.
+```mermaid
+erDiagram
+    work_experiences ||--o{ work_experience_translations : has
+    tools ||--o| tool_icons : has
+
+    work_experiences {
+        text id PK
+        text company
+        text start_date
+        text end_date "nullable"
+        text source_url
+    }
+    work_experience_translations {
+        text experience_id PK,FK
+        text locale PK "cs or en"
+        text role
+        text description "JSON array"
+    }
+    tools {
+        text id PK
+        text name
+        text category
+        text url
+        text logo_path "legacy, nullable"
+        integer sort_order
+    }
+    tool_icons {
+        text tool_id PK,FK
+        blob data
+        text content_type
+    }
+```
+
+Each experience can have Czech and English translations; each tool can have one icon stored as a BLOB. The site uses an initial as a fallback when a tool has no icon. `logo_path` is a legacy field; the site reads icons from `tool_icons`. Wrangler also maintains `d1_migrations` to track applied migrations.
 
 Tool logos include icons from [Devicon](https://devicon.dev/), [Simple Icons](https://simpleicons.org/), the respective projects, and [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Windows_logo_-_2021.svg). Brand names and logos belong to their respective owners.
 
