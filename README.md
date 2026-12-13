@@ -1,6 +1,6 @@
 # martinhajek.me
 
-Martin Hájek's personal website. It includes an introduction, a work experience timeline, and a contact page with a LinkedIn link and contact form draft.
+Martin Hájek's personal website. It includes an introduction, a work experience timeline, a collection of tools and interesting projects, and a contact page with a LinkedIn link and contact form draft.
 
 **Production:** [martinhajek.me](https://martinhajek.me)
 
@@ -13,7 +13,7 @@ The site is available in Czech and English. The root URL selects a language base
 - Cloudflare D1 for work experience and its Czech and English translations.
 - Wrangler for configuration, database migrations, and deployment.
 
-The home and contact pages are generated at build time. Experience is loaded from D1 on each request, so content changes do not require a new build. The contact form does not send messages yet.
+The home and contact pages are generated at build time. Experience and tools are loaded from D1 on each request, so content changes do not require a new build. The contact form does not send messages yet.
 
 ## Local development
 
@@ -47,6 +47,10 @@ The database schema is defined by numbered SQL migrations in `migrations/`. Wran
 
 - `0001_work_experiences.sql` creates the experience and translation tables.
 - `0002_import_linkedin_experiences.sql` imports the initial LinkedIn experience data once.
+- `0003_tools.sql` creates the tools collection and imports the initial entries.
+- `0004_more_tools.sql` adds more tools and updates the initial categories.
+
+Tool logos include icons from [Devicon](https://devicon.dev/), [Simple Icons](https://simpleicons.org/), the respective projects, and [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Windows_logo_-_2021.svg). Brand names and logos belong to their respective owners.
 
 Applied migrations are not repeated. Add a new migration for each subsequent schema change; do not modify migrations that have already been deployed. Routine content changes update records in D1.
 

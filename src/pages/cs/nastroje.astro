@@ -1,0 +1,12 @@
+---
+import { env } from 'cloudflare:workers';
+import ToolsPage from '../../components/ToolsPage.astro';
+export const prerender = false;
+let items: { id: string; name: string; category: string; url: string; logo_path: string | null }[] = [];
+let unavailable = false;
+try { items = (await env.martinhajek_me.prepare('SELECT id, name, category, url, logo_path FROM tools ORDER BY sort_order, name').all<typeof items[number]>()).results; }
+catch { unavailable = true; console.error('Unable to load tools from D1.'); }
+Astro.response.status = unavailable ? 503 : 200;
+Astro.response.headers.set('Cache-Control', 'no-store');
+---
+<ToolsPage lang="cs" {items} {unavailable} />

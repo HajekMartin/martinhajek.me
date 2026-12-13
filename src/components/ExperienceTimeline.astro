@@ -33,10 +33,10 @@ const copy = {
 </section>
 
 <style>
-  .experience-timeline { margin-top: 64px; }
+  .experience-timeline { margin-top: 56px; }
   .timeline-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
-  .timeline-heading h2 { font-size: 24px; line-height: 32px; letter-spacing: -.5px; font-weight: 400; }
-  .source-link { color: var(--muted); font-size: 13px; text-decoration: none; }
+  .timeline-heading h2 { font-size: 24px; line-height: 32px; letter-spacing: -.5px; font-weight: 500; }
+  .source-link { color: var(--text); font-size: 16px; text-decoration: underline; text-decoration-color: #626265; text-underline-offset: 5px; }
   .source-link:hover { color: var(--green); }
   .timeline { margin: 44px 0 0; padding: 0; list-style: none; }
   .timeline-entry { position: relative; display: grid; grid-template-columns: 196px 16px minmax(0, 1fr); column-gap: 36px; }
@@ -44,12 +44,12 @@ const copy = {
   .timeline-period { padding-top: 4px; color: var(--muted); font-size: 16px; line-height: 26px; font-variant-numeric: tabular-nums; }
   .is-current .timeline-period { color: var(--green); }
   .timeline-marker { position: relative; z-index: 1; align-self: start; width: 14px; height: 14px; margin: 9px 1px 0; border: 2px solid #6c6c72; border-radius: 50%; background: var(--background); }
-  .is-current .timeline-marker { border-color: var(--green); background: var(--green); box-shadow: 0 0 0 5px #66e36f14; }
-  .timeline-content { min-width: 0; padding-bottom: 64px; }
+  .is-current .timeline-marker { border-color: var(--green); background: var(--green);  }
+  .timeline-content { min-width: 0; padding-bottom: 56px; }
   .timeline-entry:last-child .timeline-content { padding-bottom: 0; }
-  .timeline-content h3 { margin: 0; color: var(--text); font-size: 28px; line-height: 34px; letter-spacing: -.7px; font-weight: 500; }
-  .timeline-company { margin-top: 9px; color: #bababd; font-size: 18px; line-height: 28px; }
-  .timeline-description { margin-top: 24px; }
+  .timeline-content h3 { margin: 0; color: var(--text); font-size: 30px; line-height: 38px; letter-spacing: -.7px; font-weight: 500; }
+  .timeline-company { margin-top: 10px; color: var(--text); font-size: 18px; line-height: 28px; }
+  .timeline-description { margin-top: 20px; max-width: 680px; }
   .timeline-description p { margin: 0; color: var(--muted); font-size: 17px; line-height: 28px; }
   .timeline-description p + p { margin-top: 4px; }
 

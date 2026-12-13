@@ -1,0 +1,48 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { labels, links, type Language } from '../lib/site';
+interface Tool { id: string; name: string; category: string; url: string; logo_path: string | null; }
+interface Props { lang: Language; items: Tool[]; unavailable: boolean; }
+const { lang, items, unavailable } = Astro.props;
+const t = labels[lang];
+const sortedItems = [...items].sort((a, b) => a.name.localeCompare(b.name, lang, { sensitivity: 'base' }));
+const copy = lang === 'cs'
+  ? { intro: 'Technologie a projekty, které používám nebo mě zaujaly.', error: 'Nástroje se nyní nepodařilo načíst. Zkuste to prosím později.', empty: 'Zatím zde nic není.' }
+  : { intro: 'Technology and projects I use or find interesting.', error: 'Tools could not be loaded. Please try again later.', empty: 'Nothing here yet.' };
+---
+<SiteLayout lang={lang} page="stack">
+  <section class="subpage container">
+    <a class="back-link" href={links[lang].home}><span aria-hidden="true">←</span>{t.back}</a>
+    <h1>{t.stack}</h1>
+    <p class="tools-intro">{copy.intro}</p>
+    {unavailable ? <p>{copy.error}</p> : (
+      <div class="tools-section">
+        {items.length ? (
+          <ul class="tools-list" role="list">
+            {sortedItems.map((item) => (
+              <li><a class="tool" href={item.url}>
+                <span class="tool-icon">{item.logo_path ? <img src={item.logo_path} alt="" loading="lazy" /> : <span class="tool-icon-fallback" aria-hidden="true">{item.name.charAt(0)}</span>}</span>
+                <span class="tool-name">{item.name}</span><span class="tool-arrow" aria-hidden="true">↗</span>
+              </a></li>
+            ))}
+          </ul>
+        ) : <p>{copy.empty}</p>}
+      </div>
+    )}
+  </section>
+</SiteLayout>
+<style>
+  .tools-intro { max-width: 700px; margin-bottom: 64px; }
+  .tools-section { max-width: 760px; padding-bottom: 48px; border-top: 1px solid var(--line); }
+  .tools-list { list-style: none; padding: 0; margin: 0; }
+  .tools-list li { border-bottom: 1px solid var(--line); }
+  .tool { display: flex; align-items: center; gap: 16px; min-height: 68px; padding: 14px 12px; transition: background 150ms ease; }
+  .tool:hover { background: var(--surface); }
+  .tool-icon { display: grid; place-items: center; flex: 0 0 32px; height: 32px; }
+  .tool-icon img { display: block; width: 28px; height: 28px; object-fit: contain; }
+  .tool-icon-fallback { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid #777; border-radius: 6px; font-size: 15px; font-weight: 600; }
+  .tool-name { font-size: 20px; font-weight: 500; letter-spacing: -.02em; overflow-wrap: anywhere; }
+  .tool-arrow { margin-left: auto; color: var(--muted); font-size: 20px; }
+  .tool:hover .tool-arrow { color: var(--green); }
+  @media (max-width: 700px) { .tools-intro { margin-bottom: 40px; } }
+</style>

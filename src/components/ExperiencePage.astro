@@ -15,7 +15,7 @@ const message = unavailable
 <SiteLayout lang={lang} page="experience">
   <section class="subpage container">
     <a class="back-link" href={links[lang].home}><span aria-hidden="true">←</span>{t.back}</a>
-    <h1>{t.experience}<span class="name-dot">.</span></h1>
+    <h1>{t.experience}</h1>
     {entries.length ? <ExperienceTimeline lang={lang} entries={entries} /> : <p>{message}</p>}
   </section>
 </SiteLayout>

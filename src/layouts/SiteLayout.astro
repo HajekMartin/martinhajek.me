@@ -12,7 +12,7 @@ interface Props {
 
 const { lang, page = 'home', detectLanguage = false } = Astro.props;
 const t = labels[lang];
-const title = page === 'home' ? `Martin Hájek — ${t.role.toLowerCase()}` : `${t[page]} — Martin Hájek`;
+const title = page === 'home' ? 'Martin Hájek' : `${t[page]} — Martin Hájek`;
 ---
 
 <!doctype html>
@@ -41,7 +41,7 @@ const title = page === 'home' ? `Martin Hájek — ${t.role.toLowerCase()}` : `$
           martin<span class="wordmark-surname">hajek</span><span class="wordmark-dot">.</span>me
         </a>
         <nav class="main-nav" aria-label={t.nav}>
-          {(['home', 'experience', 'contact'] as const).map((item) => (
+          {(['home', 'experience', 'stack', 'contact'] as const).map((item) => (
             <a href={links[lang][item]} aria-current={page === item ? 'page' : undefined}>{t[item]}</a>
           ))}
         </nav>
@@ -55,7 +55,6 @@ const title = page === 'home' ? `Martin Hájek — ${t.role.toLowerCase()}` : `$
     <main id="main"><slot /></main>
     <footer class="site-footer container">
       <span>© {new Date().getFullYear()} Martin Hájek</span>
-      <span class="footer-role">{t.role}</span>
     </footer>
   </body>
 </html>
