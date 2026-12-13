@@ -52,13 +52,14 @@ h1 { font-size: clamp(56px, 8.5vw, 112px); line-height: 1.05; letter-spacing: -.
 .hero-ribbons-left { left: calc(50% - 900px); }
 .hero-ribbons-right { right: calc(50% - 900px); transform: scaleX(-1); }
 .hero-ribbons span { position: absolute; top: calc(var(--step) * 114px); left: calc(var(--step) * 32px); width: 230px; height: 220px; border-radius: 64px 64px 0 0; background: linear-gradient(180deg, #66e36f 0%, #277b38 36%, #07120a 76%, #000 100%); }
-.directory { display: grid; grid-template-columns: 1fr 1.3fr; align-items: start; gap: 64px; position: relative; padding: 48px; background: #000; border: 1px solid #38383b; border-radius: 28px; }
-.directory h2 { font-size: 40px; line-height: 1.15; font-weight: 500; letter-spacing: -.035em; }
-.directory-links { border-top: 1px solid var(--line); }
-.directory-link { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 78px; border-bottom: 1px solid var(--line); transition: color 150ms ease; }
-.directory-link:hover { color: var(--green); }
-.directory-title { font-size: 24px; line-height: 32px; letter-spacing: -.025em; font-weight: 400; }
-.directory-arrow { font-size: 26px; line-height: 32px; }
+.directory { position: relative; padding-top: 36px; border-top: 1px solid var(--line); }
+.directory h2 { font-size: 28px; line-height: 36px; font-weight: 500; letter-spacing: -.03em; }
+.directory-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 32px; }
+.directory-link { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-height: 128px; padding: 24px 0; border-top: 1px solid #646468; transition: border-color 150ms ease, color 150ms ease; }
+.directory-link:hover { color: var(--green); border-color: var(--green); }
+.directory-title { font-size: 24px; line-height: 32px; letter-spacing: -.025em; font-weight: 500; }
+.directory-arrow { display: inline-block; margin-left: 4px; font-size: 20px; }
+.directory-description { color: var(--muted); font-size: 16px; line-height: 25px; }
 
 .subpage { padding-block: 36px 112px; }
 .back-link { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-bottom: 52px; color: var(--muted); font-size: 16px; }
@@ -74,7 +75,6 @@ h1 { font-size: clamp(56px, 8.5vw, 112px); line-height: 1.05; letter-spacing: -.
   .hero { padding-block: 100px 88px; }
   .hero-ribbons-left { left: calc(50% - 690px); }
   .hero-ribbons-right { right: calc(50% - 690px); }
-  .directory { grid-template-columns: 1fr; gap: 32px; }
   .hero-description { font-size: 20px; }
 }
 
@@ -89,9 +89,9 @@ h1 { font-size: clamp(56px, 8.5vw, 112px); line-height: 1.05; letter-spacing: -.
   .button-primary { margin-top: 28px; }
   .button { font-size: 16px; min-height: 48px; padding: 10px 26px; }
   .home-intro { padding-bottom: 56px; }
-  .directory { gap: 28px; padding: 28px 24px; border-radius: 20px; }
-  .directory h2 { font-size: 32px; }
-  .directory-link { min-height: 68px; }
+  .directory { padding-top: 28px; }
+  .directory-links { grid-template-columns: 1fr; gap: 0; margin-top: 24px; }
+  .directory-link { min-height: auto; gap: 6px; padding: 20px 0; }
   .directory-title { font-size: 22px; line-height: 30px; }
   .site-footer { gap: 16px; font-size: 12px; padding-block: 22px; }
   .subpage { padding-block: 36px 80px; }

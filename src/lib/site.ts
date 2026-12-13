@@ -11,7 +11,7 @@ export const labels = {
     home: 'Úvod', experience: 'Zkušenosti', stack: 'Nástroje', contact: 'Kontakt',
     nav: 'Hlavní navigace', language: 'Jazyk', skip: 'Přejít na obsah',
     placeholder: 'Obsah připravujeme.', back: 'Zpět na úvod',
-    directory: 'Kam dál', detail: 'Práce, projekty a to mezi tím.',
+    directory: 'Prozkoumat', detail: 'Práce, projekty a to mezi tím.',
   },
   en: {
     home: 'Home', experience: 'Experience', stack: 'Tools', contact: 'Contact',

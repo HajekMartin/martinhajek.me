@@ -9,6 +9,10 @@ interface Props {
 
 const { lang, detectLanguage = false } = Astro.props;
 const t = labels[lang];
+const directoryDescriptions = {
+  cs: { experience: 'Pracovní zkušenosti a projekty', stack: 'Technologie a zajímavé projekty', contact: 'Jak se se mnou spojit' },
+  en: { experience: 'Work experience and projects', stack: 'Technology and interesting projects', contact: 'How to get in touch' },
+}[lang];
 ---
 
 <SiteLayout lang={lang} detectLanguage={detectLanguage}>
@@ -28,7 +32,8 @@ const t = labels[lang];
     <div class="directory-links">
       {(['experience', 'stack', 'contact'] as const).map((page) => (
         <a class="directory-link" href={links[lang][page]}>
-          <span class="directory-title">{t[page]}</span><span class="directory-arrow" aria-hidden="true">→</span>
+          <span class="directory-title">{t[page]} <span class="directory-arrow" aria-hidden="true">↗</span></span>
+          <span class="directory-description">{directoryDescriptions[page]}</span>
         </a>
       ))}
     </div>
