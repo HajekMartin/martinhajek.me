@@ -1,6 +1,6 @@
 # martinhajek.me
 
-Martin Hájek's personal website. It includes an introduction, a work experience timeline, a collection of tools and interesting projects, and a contact page with a LinkedIn link and contact form draft.
+Martin Hájek's personal website. It includes an introduction, a work experience timeline, a collection of tools and interesting projects, a blog, and a contact page with a LinkedIn link and contact form draft.
 
 **Production:** [martinhajek.me](https://martinhajek.me)
 
@@ -10,10 +10,10 @@ The site is available in Czech and English. The root URL selects a language base
 
 - Astro and TypeScript.
 - Cloudflare Workers for deployment and server-side rendering of experience pages.
-- Cloudflare D1 for work experience, translations, tools, and their icons.
+- Cloudflare D1 for work experience, translations, tools, icons, and blog posts.
 - Wrangler for configuration, database migrations, and deployment.
 
-The home and contact pages are generated at build time. Experience and tools are loaded from D1 on each request, so content changes do not require a new build. The contact form does not send messages yet.
+The home and contact pages are generated at build time. Experience, tools, and blog posts are loaded from D1 on each request, so content changes do not require a new build. The contact form does not send messages yet.
 
 ## Local development
 
@@ -49,6 +49,7 @@ The database schema is defined by numbered SQL migrations in `migrations/`. Wran
 erDiagram
     work_experiences ||--o{ work_experience_translations : has
     tools ||--o| tool_icons : has
+    blog_posts ||--o{ blog_post_translations : has
 
     work_experiences {
         text id PK
@@ -76,9 +77,23 @@ erDiagram
         blob data
         text content_type
     }
+    blog_posts {
+        text id PK
+        text slug "unique"
+        text published_at "nullable"
+    }
+    blog_post_translations {
+        text post_id PK,FK
+        text locale PK "cs or en"
+        text title
+        text summary
+        text body "plain text"
+    }
 ```
 
 Each experience can have Czech and English translations; each tool can have one icon stored as a BLOB. The site uses an initial as a fallback when a tool has no icon. `logo_path` is a legacy field; the site reads icons from `tool_icons`. Wrangler also maintains `d1_migrations` to track applied migrations.
+
+Blog posts use a shared slug and publication date, with a separate title, summary, and plain-text body for each available language. A null publication date marks a draft; future publication dates are hidden until their time arrives. The site only shows articles translated into the selected language. There is no publishing interface yet.
 
 Tool logos include icons from [Devicon](https://devicon.dev/), [Simple Icons](https://simpleicons.org/), the respective projects, and [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Windows_logo_-_2021.svg). Brand names and logos belong to their respective owners.
 

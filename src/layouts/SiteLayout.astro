@@ -42,7 +42,7 @@ const title = page === 'home' ? 'Martin Hájek' : `${t[page]} — Martin Hájek`
           martin<span class="wordmark-surname">hajek</span><span class="wordmark-dot">.</span>me
         </a>
         <nav class="main-nav" aria-label={t.nav}>
-          {(['home', 'experience', 'stack', 'contact'] as const).map((item) => (
+          {(['home', 'experience', 'stack', 'blog', 'contact'] as const).map((item) => (
             <a href={links[lang][item]} aria-current={page === item ? 'page' : undefined}>{t[item]}</a>
           ))}
         </nav>

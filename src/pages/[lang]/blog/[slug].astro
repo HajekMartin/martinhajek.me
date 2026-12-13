@@ -1,0 +1,37 @@
+---
+import { env } from 'cloudflare:workers';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { links } from '../../../lib/site';
+
+export const prerender = false;
+const { lang, slug } = Astro.params;
+if ((lang !== 'cs' && lang !== 'en') || !slug) return new Response(null, { status: 404 });
+type Post = { title: string; body: string; published_at: string };
+let post: Post | null = null;
+try {
+  post = await env.martinhajek_me.prepare(`SELECT p.published_at, t.title, t.body
+    FROM blog_posts p JOIN blog_post_translations t ON t.post_id = p.id
+    WHERE p.slug = ? AND t.locale = ? AND p.published_at IS NOT NULL AND datetime(p.published_at) <= datetime('now')`)
+    .bind(slug, lang).first<Post>();
+} catch {
+  console.error('Unable to load blog post from D1.');
+  return new Response('Service unavailable', { status: 503, headers: { 'Cache-Control': 'no-store' } });
+}
+if (!post) return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
+Astro.response.headers.set('Cache-Control', 'no-store');
+---
+<SiteLayout lang={lang} page="blog">
+  <article class="subpage container blog-article">
+    <a class="back-link" href={links[lang].blog}><span aria-hidden="true">←</span>{lang === 'cs' ? 'Zpět na blog' : 'Back to blog'}</a>
+    <time datetime={post.published_at}>{new Intl.DateTimeFormat(lang === 'cs' ? 'cs-CZ' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(post.published_at))}</time>
+    <h1>{post.title}</h1>
+    <div class="article-body">{post.body.split(/\n\s*\n/).filter(Boolean).map((paragraph) => <p>{paragraph}</p>)}</div>
+  </article>
+</SiteLayout>
+<style>
+  .blog-article time { display: block; color: var(--muted); font-size: 16px; margin-bottom: 20px; }
+  .blog-article h1 { max-width: 900px; overflow-wrap: anywhere; }
+  .article-body { max-width: 760px; margin-top: 52px; }
+  .article-body p { color: var(--text); white-space: pre-line; font-size: 19px; line-height: 1.7; overflow-wrap: anywhere; }
+  @media (max-width: 480px) { .article-body { margin-top: 36px; } .article-body p { font-size: 17px; } }
+</style>

@@ -1,0 +1,56 @@
+---
+import { env } from 'cloudflare:workers';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { links, type Language } from '../../../lib/site';
+
+export const prerender = false;
+const lang = Astro.params.lang;
+if (lang !== 'cs' && lang !== 'en') return new Response(null, { status: 404 });
+const locale: Language = lang;
+const copy = locale === 'cs'
+  ? { intro: 'Články, nápady a zajímavosti.', empty: 'Zatím tu nejsou žádné články.', error: 'Články se nyní nepodařilo načíst. Zkuste to prosím později.' }
+  : { intro: 'Articles, ideas, and things of interest.', empty: 'No articles here yet.', error: 'Articles could not be loaded. Please try again later.' };
+type Post = { slug: string; published_at: string; title: string; summary: string };
+let posts: Post[] = [];
+let unavailable = false;
+try {
+  posts = (await env.martinhajek_me.prepare(`SELECT p.slug, p.published_at, t.title, t.summary
+    FROM blog_posts p JOIN blog_post_translations t ON t.post_id = p.id
+    WHERE t.locale = ? AND p.published_at IS NOT NULL AND datetime(p.published_at) <= datetime('now')
+    ORDER BY p.published_at DESC, p.id`).bind(locale).all<Post>()).results;
+} catch {
+  unavailable = true;
+  Astro.response.status = 503;
+  console.error('Unable to load blog posts from D1.');
+}
+Astro.response.headers.set('Cache-Control', 'no-store');
+---
+<SiteLayout lang={locale} page="blog">
+  <section class="subpage container blog">
+    <a class="back-link" href={links[locale].home}><span aria-hidden="true">←</span>{locale === 'cs' ? 'Zpět na úvod' : 'Back to home'}</a>
+    <h1>Blog</h1>
+    <p>{copy.intro}</p>
+    <div class="blog-list">
+      {unavailable ? <p>{copy.error}</p> : posts.length ? (
+        <ul role="list">{posts.map((post) => (
+          <li><a href={`${links[locale].blog}${encodeURIComponent(post.slug)}/`}>
+            <time datetime={post.published_at}>{new Intl.DateTimeFormat(locale === 'cs' ? 'cs-CZ' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(post.published_at))}</time>
+            <span class="post-title">{post.title}<span aria-hidden="true"> ↗</span></span>
+            <span class="post-summary">{post.summary}</span>
+          </a></li>
+        ))}</ul>
+      ) : <p>{copy.empty}</p>}
+    </div>
+  </section>
+</SiteLayout>
+<style>
+  .blog-list { max-width: 760px; margin-top: 64px; border-top: 1px solid var(--line); }
+  .blog-list ul { list-style: none; margin: 0; padding: 0; }
+  .blog-list li { border-bottom: 1px solid var(--line); }
+  .blog-list a { display: grid; gap: 12px; padding: 28px 0; }
+  .blog-list a:hover .post-title { color: var(--green); }
+  .blog-list time { color: var(--muted); font-size: 15px; }
+  .post-title { font-size: 26px; font-weight: 500; letter-spacing: -.025em; }
+  .post-summary { color: var(--muted); font-size: 17px; line-height: 1.5; }
+  @media (max-width: 480px) { .blog-list { margin-top: 40px; } .post-title { font-size: 22px; } }
+</style>
