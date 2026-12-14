@@ -28,11 +28,12 @@ Astro.response.headers.set('Cache-Control', 'no-store');
 <SiteLayout lang={locale} page="blog">
   <section class="subpage container blog">
     <a class="back-link" href={links[locale].home}><span aria-hidden="true">←</span>{locale === 'cs' ? 'Zpět na úvod' : 'Back to home'}</a>
-    <div class="blog-header">
+    <div class="page-heading"><div class="blog-header page-heading-row">
       <h1>Blog</h1>
       <div class="blog-art" aria-hidden="true"><span></span><span></span><span></span></div>
     </div>
     <p>{copy.intro}</p>
+    </div>
     <div class="blog-list">
       {unavailable ? <p>{copy.error}</p> : posts.length ? (
         <ul role="list">{posts.map((post) => (
@@ -53,7 +54,7 @@ Astro.response.headers.set('Cache-Control', 'no-store');
   .blog-art span:nth-child(1) { left: 36px; top: 12px; width: 94px; height: 86px; border-radius: 8px; background: #347b4a; transform: rotate(-9deg); }
   .blog-art span:nth-child(2) { left: 58px; top: 12px; width: 94px; height: 86px; border-radius: 8px; background: #3c8d90; }
   .blog-art span:nth-child(3) { left: 76px; top: 34px; width: 54px; height: 6px; border-radius: 3px; background: #bccc53; box-shadow: 0 16px 0 #bccc53, 0 32px 0 #bccc53; }
-  .blog-list { max-width: 760px; margin-top: 64px; border-top: 1px solid var(--line); }
+  .blog-list { max-width: 760px; }
   .blog-list ul { list-style: none; margin: 0; padding: 0; }
   .blog-list li { border-bottom: 1px solid var(--line); }
   .blog-list a { display: grid; gap: 12px; padding: 28px 0; }
@@ -62,5 +63,5 @@ Astro.response.headers.set('Cache-Control', 'no-store');
   .post-title { font-size: 26px; font-weight: 500; letter-spacing: -.025em; }
   .post-summary { color: var(--muted); font-size: 17px; line-height: 1.5; }
   @media (max-width: 700px) { .blog-header { position: relative; display: block; } .blog-header h1 { padding-right: 90px; } .blog-art { position: absolute; right: 0; top: 0; width: 190px; transform: scale(.45); transform-origin: top right; } }
-  @media (max-width: 480px) { .blog-list { margin-top: 40px; } .post-title { font-size: 22px; } }
+  @media (max-width: 480px) { .post-title { font-size: 22px; } }
 </style>

@@ -15,15 +15,17 @@ const message = unavailable
 <SiteLayout lang={lang} page="experience">
   <section class="subpage container">
     <a class="back-link" href={links[lang].home}><span aria-hidden="true">←</span>{t.back}</a>
-    <div class="experience-intro">
+    <div class="page-heading"><div class="experience-intro page-heading-row">
       <h1>{t.experience}</h1>
       <div class="experience-art" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+    <p>{lang === 'cs' ? 'Přehled mých pracovních zkušeností a projektů.' : 'An overview of my work experience and projects.'}</p>
     </div>
     {entries.length ? <ExperienceTimeline lang={lang} entries={entries} /> : <p>{message}</p>}
   </section>
 </SiteLayout>
 <style>
-  .experience-intro { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 120px; overflow: hidden; }
+  .experience-intro { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 130px; overflow: hidden; }
   .experience-intro h1 { position: relative; z-index: 1; }
   .experience-art { position: relative; width: 180px; height: 110px; flex: none; margin-right: 30px; }
   .experience-art::before { content: ''; position: absolute; left: 26px; top: 63px; width: 128px; height: 8px; border-radius: 4px; background: #347b4a; transform: rotate(-24deg); }

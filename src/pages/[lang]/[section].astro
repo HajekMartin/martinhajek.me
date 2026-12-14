@@ -20,9 +20,11 @@ Astro.response.headers.set('Cache-Control', 'no-store');
 <SiteLayout lang={lang} page="contact">
   <section class="subpage container">
     <a class="back-link" href={links[lang].home}><span aria-hidden="true">←</span>{t.back}</a>
-    <div class="contact-header">
+    <div class="page-heading"><div class="contact-header page-heading-row">
       <h1>{t.contact}</h1>
       <div class="contact-art" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+    <p>{lang === 'cs' ? 'Máte pracovní nabídku nebo nápad na spolupráci? Ozvěte se mi.' : 'Have a job opportunity or an idea for working together? Get in touch.'}</p>
     </div>
     <Contact lang={lang} contacts={contacts} unavailable={unavailable} />
   </section>

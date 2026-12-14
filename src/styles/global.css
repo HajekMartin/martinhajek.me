@@ -62,6 +62,9 @@ h1 { font-size: clamp(56px, 8.5vw, 112px); line-height: 1.05; letter-spacing: -.
 .directory-description { color: var(--muted); font-size: 16px; line-height: 25px; }
 
 .subpage { padding-block: 36px 112px; }
+.page-heading { padding-bottom: 56px; border-bottom: 1px solid var(--line); }
+.page-heading-row { min-height: 130px; }
+@media (max-width: 700px) { .page-heading { padding-bottom: 40px; } .page-heading-row { min-height: 76px; } }
 .back-link { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-bottom: 52px; color: var(--muted); font-size: 16px; }
 .back-link:hover { color: var(--green); }
 .subpage h1 { font-size: clamp(40px, 6vw, 72px); line-height: 1.1; font-weight: 550; letter-spacing: -.04em; }
