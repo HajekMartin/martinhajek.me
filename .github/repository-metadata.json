@@ -1,0 +1,14 @@
+{
+  "description": "A bilingual personal website with experience, tools, a blog, and contact details, built with Astro and Cloudflare.",
+  "topics": [
+    "astro",
+    "blog",
+    "cloudflare-d1",
+    "cloudflare-workers",
+    "mcp",
+    "multilingual",
+    "personal-website",
+    "portfolio",
+    "typescript"
+  ]
+}

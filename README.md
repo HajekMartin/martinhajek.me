@@ -19,6 +19,8 @@ Welcome to Martin Hájek's personal website! Take a look around:
 
 The site speaks Czech and English. The root URL picks a language from your browser preference, and the language switch keeps you on the matching page.
 
+The GitHub repository description and topics are recorded in [`.github/repository-metadata.json`](.github/repository-metadata.json). GitHub does not apply this file automatically; update the repository settings separately when these values change.
+
 ## 🗺️ Find your way
 
 - [Technology](#-technology)
