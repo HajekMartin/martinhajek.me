@@ -26,9 +26,10 @@ const message = unavailable
   .experience-intro { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 120px; overflow: hidden; }
   .experience-intro h1 { position: relative; z-index: 1; }
   .experience-art { position: relative; width: 180px; height: 110px; flex: none; margin-right: 30px; }
-  .experience-art span { position: absolute; width: 92px; height: 38px; border-radius: 12px; transform: rotate(-24deg); }
-  .experience-art span:nth-child(1) { left: 12px; top: 50px; background: #347b4a; }
-  .experience-art span:nth-child(2) { left: 45px; top: 32px; background: #74bf69; }
-  .experience-art span:nth-child(3) { left: 78px; top: 14px; background: #3c8d90; }
-  @media (max-width: 600px) { .experience-intro { min-height: 76px; } .experience-art { width: 90px; height: 76px; margin-right: 0; } .experience-art span { width: 50px; height: 22px; border-radius: 7px; } .experience-art span:nth-child(1) { left: 0; top: 42px; } .experience-art span:nth-child(2) { left: 18px; top: 32px; } .experience-art span:nth-child(3) { left: 36px; top: 22px; } }
+  .experience-art::before { content: ''; position: absolute; left: 26px; top: 63px; width: 128px; height: 8px; border-radius: 4px; background: #347b4a; transform: rotate(-24deg); }
+  .experience-art span { position: absolute; width: 30px; height: 30px; border-radius: 50%; }
+  .experience-art span:nth-child(1) { left: 20px; top: 67px; background: #347b4a; }
+  .experience-art span:nth-child(2) { left: 73px; top: 43px; background: #74bf69; }
+  .experience-art span:nth-child(3) { left: 126px; top: 19px; background: #3c8d90; }
+  @media (max-width: 600px) { .experience-intro { min-height: 76px; } .experience-art { width: 180px; height: 76px; margin-left: -90px; margin-right: 0; transform: scale(.55); transform-origin: center right; } }
 </style>

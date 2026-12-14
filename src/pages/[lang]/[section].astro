@@ -2,17 +2,19 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Contact from '../../components/Contact.astro';
 import { labels, links, type Language } from '../../lib/site';
+import { env } from 'cloudflare:workers';
+import { getPublicContacts, type ContactMethod } from '../../lib/contacts';
 
-export function getStaticPaths() {
-  return (['cs', 'en'] as const).map((lang) => ({
-    params: { lang, section: links[lang].contact.split('/')[2] },
-    props: { lang },
-  }));
-}
-
-interface Props { lang: Language; }
-const { lang } = Astro.props;
+export const prerender = false;
+const { lang: requestedLang, section } = Astro.params;
+if ((requestedLang !== 'cs' && requestedLang !== 'en') || section !== links[requestedLang].contact.split('/')[2]) return new Response(null, { status: 404 });
+const lang: Language = requestedLang;
 const t = labels[lang];
+let contacts: ContactMethod[] = [];
+let unavailable = false;
+try { contacts = await getPublicContacts(env.martinhajek_me, lang); }
+catch { unavailable = true; Astro.response.status = 503; console.error('Unable to load contacts from D1.'); }
+Astro.response.headers.set('Cache-Control', 'no-store');
 ---
 
 <SiteLayout lang={lang} page="contact">
@@ -22,7 +24,7 @@ const t = labels[lang];
       <h1>{t.contact}</h1>
       <div class="contact-art" aria-hidden="true"><span></span><span></span><span></span></div>
     </div>
-    <Contact lang={lang} />
+    <Contact lang={lang} contacts={contacts} unavailable={unavailable} />
   </section>
 </SiteLayout>
 

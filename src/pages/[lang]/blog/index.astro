@@ -49,10 +49,10 @@ Astro.response.headers.set('Cache-Control', 'no-store');
 <style>
   .blog-header { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
   .blog-art { position: relative; flex: 0 0 190px; height: 110px; }
-  .blog-art span { position: absolute; width: 86px; height: 86px; border-radius: 4px 28px 4px 28px; transform: rotate(-12deg); }
-  .blog-art span:nth-child(1) { left: 23px; top: 12px; background: #347b4a; }
-  .blog-art span:nth-child(2) { left: 50px; top: 12px; background: #3c8d90; }
-  .blog-art span:nth-child(3) { left: 77px; top: 12px; background: #bccc53; }
+  .blog-art span { position: absolute; }
+  .blog-art span:nth-child(1) { left: 36px; top: 12px; width: 94px; height: 86px; border-radius: 8px; background: #347b4a; transform: rotate(-9deg); }
+  .blog-art span:nth-child(2) { left: 58px; top: 12px; width: 94px; height: 86px; border-radius: 8px; background: #3c8d90; }
+  .blog-art span:nth-child(3) { left: 76px; top: 34px; width: 54px; height: 6px; border-radius: 3px; background: #bccc53; box-shadow: 0 16px 0 #bccc53, 0 32px 0 #bccc53; }
   .blog-list { max-width: 760px; margin-top: 64px; border-top: 1px solid var(--line); }
   .blog-list ul { list-style: none; margin: 0; padding: 0; }
   .blog-list li { border-bottom: 1px solid var(--line); }
