@@ -13,9 +13,11 @@ const copy = lang === 'cs'
 <SiteLayout lang={lang} page="stack">
   <section class="subpage container">
     <a class="back-link" href={links[lang].home}><span aria-hidden="true">←</span>{t.back}</a>
-    <div class="tools-header">
-      <div><h1>{t.stack}</h1><p class="tools-intro">{copy.intro}</p></div>
+    <div class="page-heading"><div class="tools-header page-heading-row">
+      <h1>{t.stack}</h1>
       <div class="tools-art" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    </div>
+    <p class="tools-intro">{copy.intro}</p>
     </div>
     {unavailable ? <p>{copy.error}</p> : (
       <div class="tools-section">
@@ -34,15 +36,15 @@ const copy = lang === 'cs'
   </section>
 </SiteLayout>
 <style>
-  .tools-header { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-bottom: 64px; overflow: hidden; }
+  .tools-header { display: flex; align-items: center; justify-content: space-between; gap: 32px; overflow: hidden; }
   .tools-intro { max-width: 700px; }
   .tools-art { position: relative; flex: 0 0 190px; height: 130px; }
-  .tools-art span { position: absolute; width: 60px; height: 60px; border-radius: 16px; transform: rotate(-12deg); }
-  .tools-art span:nth-child(1) { left: 10px; top: 34px; background: #347b4a; }
-  .tools-art span:nth-child(2) { left: 54px; top: 12px; background: #bccc53; }
-  .tools-art span:nth-child(3) { left: 92px; top: 42px; background: #3c8d90; }
-  .tools-art span:nth-child(4) { left: 56px; top: 62px; background: #74bf69; }
-  .tools-section { max-width: 760px; padding-bottom: 48px; border-top: 1px solid var(--line); }
+  .tools-art span { position: absolute; }
+  .tools-art span:nth-child(1) { left: 29px; top: 32px; width: 120px; height: 72px; border-radius: 14px; background: #347b4a; }
+  .tools-art span:nth-child(2) { left: 66px; top: 16px; width: 46px; height: 30px; border: 8px solid #74bf69; border-radius: 13px 13px 0 0; }
+  .tools-art span:nth-child(3) { left: 29px; top: 60px; width: 120px; height: 44px; border-radius: 4px 4px 14px 14px; background: #3c8d90; }
+  .tools-art span:nth-child(4) { left: 79px; top: 55px; width: 20px; height: 16px; border-radius: 4px; background: #bccc53; }
+  .tools-section { max-width: 760px; padding-bottom: 48px; }
   .tools-list { list-style: none; padding: 0; margin: 0; }
   .tools-list li { border-bottom: 1px solid var(--line); }
   .tool { display: flex; align-items: center; gap: 20px; min-height: 76px; padding: 16px 14px; transition: background 150ms ease; }
@@ -53,5 +55,5 @@ const copy = lang === 'cs'
   .tool-name { font-size: 20px; font-weight: 500; letter-spacing: -.02em; overflow-wrap: anywhere; }
   .tool-arrow { margin-left: auto; color: var(--muted); font-size: 20px; }
   .tool:hover .tool-arrow { color: var(--green); }
-  @media (max-width: 700px) { .tools-header { position: relative; display: block; margin-bottom: 40px; } .tools-header h1 { padding-right: 90px; } .tools-art { position: absolute; right: 0; top: 0; width: 190px; transform: scale(.45); transform-origin: top right; } .tool { gap: 14px; padding-inline: 8px; } }
+  @media (max-width: 700px) { .tools-header { position: relative; display: block; } .tools-header h1 { padding-right: 90px; } .tools-art { position: absolute; right: 0; top: 0; width: 190px; transform: scale(.45); transform-origin: top right; } .tool { gap: 14px; padding-inline: 8px; } }
 </style>

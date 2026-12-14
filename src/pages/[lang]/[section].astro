@@ -2,37 +2,41 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Contact from '../../components/Contact.astro';
 import { labels, links, type Language } from '../../lib/site';
+import { env } from 'cloudflare:workers';
+import { getPublicContacts, type ContactMethod } from '../../lib/contacts';
 
-export function getStaticPaths() {
-  return (['cs', 'en'] as const).map((lang) => ({
-    params: { lang, section: links[lang].contact.split('/')[2] },
-    props: { lang },
-  }));
-}
-
-interface Props { lang: Language; }
-const { lang } = Astro.props;
+export const prerender = false;
+const { lang: requestedLang, section } = Astro.params;
+if ((requestedLang !== 'cs' && requestedLang !== 'en') || section !== links[requestedLang].contact.split('/')[2]) return new Response(null, { status: 404 });
+const lang: Language = requestedLang;
 const t = labels[lang];
+let contacts: ContactMethod[] = [];
+let unavailable = false;
+try { contacts = await getPublicContacts(env.martinhajek_me, lang); }
+catch { unavailable = true; Astro.response.status = 503; console.error('Unable to load contacts from D1.'); }
+Astro.response.headers.set('Cache-Control', 'no-store');
 ---
 
 <SiteLayout lang={lang} page="contact">
   <section class="subpage container">
     <a class="back-link" href={links[lang].home}><span aria-hidden="true">←</span>{t.back}</a>
-    <div class="contact-header">
+    <div class="page-heading"><div class="contact-header page-heading-row">
       <h1>{t.contact}</h1>
       <div class="contact-art" aria-hidden="true"><span></span><span></span><span></span></div>
     </div>
-    <Contact lang={lang} />
+    <p>{lang === 'cs' ? 'Máte pracovní nabídku nebo nápad na spolupráci? Ozvěte se mi.' : 'Have a job opportunity or an idea for working together? Get in touch.'}</p>
+    </div>
+    <Contact lang={lang} contacts={contacts} unavailable={unavailable} />
   </section>
 </SiteLayout>
 
 <style>
   .contact-header { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
   .contact-art { position: relative; flex: 0 0 190px; height: 110px; }
-  .contact-art span { position: absolute; width: 68px; height: 68px; border-radius: 18px; transform: rotate(-12deg); }
-  .contact-art span:nth-child(1) { left: 16px; top: 28px; background: #347b4a; }
-  .contact-art span:nth-child(2) { left: 62px; top: 8px; background: #bccc53; }
-  .contact-art span:nth-child(3) { left: 105px; top: 32px; background: #3c8d90; }
+  .contact-art span { position: absolute; }
+  .contact-art span:nth-child(1) { left: 20px; top: 15px; width: 112px; height: 66px; background: #347b4a; border-radius: 33px 33px 8px 33px; }
+  .contact-art span:nth-child(2) { left: 67px; top: 42px; width: 100px; height: 54px; background: #3c8d90; border-radius: 27px 27px 27px 8px; }
+  .contact-art span:nth-child(3) { left: 92px; top: 65px; width: 44px; height: 6px; border-radius: 3px; background: #bccc53; }
   @media (max-width: 700px) {
     .contact-header { position: relative; display: block; }
     .contact-header h1 { padding-right: 90px; }

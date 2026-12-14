@@ -8,12 +8,14 @@ The site is available in Czech and English. The root URL selects a language base
 
 ## Technology
 
+Page illustrations use simple, content-related geometric motifs: milestones for experience, a toolbox for tools, an article for the blog, and speech bubbles for contact. They share the site's green and teal palette and scale down on small screens.
+
 - Astro and TypeScript.
 - Cloudflare Workers for deployment and server-side rendering of experience pages.
 - Cloudflare D1 for work experience, translations, tools, icons, and blog posts.
 - Wrangler for configuration, database migrations, and deployment.
 
-The home and contact pages are generated at build time. Experience, tools, and blog posts are loaded from D1 on each request, so content changes do not require a new build. The contact form does not send messages yet.
+The home page is generated at build time. Experience, tools, blog posts, and contact details are loaded from D1 on each request, so content changes do not require a new build. The contact form does not send messages yet.
 
 ## Local development
 
@@ -42,6 +44,8 @@ Local development uses a separate database in `.wrangler/state`. The Czech versi
 | `npm run deploy:check` | Build and check deployment without publishing |
 
 ## Database and migrations
+
+Contact details live in `contact_methods`, with localized labels and display text in `contact_method_translations`. Only rows with `is_public = 1` appear on the website. Add a translation for each supported locale and set `sort_order` to control the list. The shared `getPublicContacts` query can also support a future MCP server; it does not expose an MCP endpoint by itself. GitHub and LinkedIn icons are rendered inline, alongside generic email and phone icons.
 
 The database schema is defined by numbered SQL migrations in `migrations/`. Wrangler applies them in order and records them in the `d1_migrations` table.
 
