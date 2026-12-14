@@ -53,7 +53,7 @@ Local development uses a separate database in `.wrangler/state`. The Czech versi
 
 ## Database and migrations
 
-Contact details live in `contact_methods`, with localized labels and display text in `contact_method_translations`. Only rows with `is_public = 1` appear on the website. Add a translation for each supported locale and set `sort_order` to control the list. The shared `getPublicContacts` query can also support a future MCP server; it does not expose an MCP endpoint by itself. GitHub and LinkedIn icons are rendered inline, alongside generic email and phone icons.
+Contact details live in `contact_methods`, with localized labels and display text in `contact_method_translations`. Only rows with `is_public = 1` appear on the website. Add a translation for each supported locale and set `sort_order` to control the list. GitHub and LinkedIn icons are rendered inline, alongside generic email and phone icons.
 
 The database schema is defined by numbered SQL migrations in `migrations/`. Wrangler applies them in order and records them in the `d1_migrations` table.
 
@@ -139,7 +139,15 @@ Previews use a separate test D1 database and their own `D1_DATABASE_ID` value. T
 
 ## MCP token administration
 
-The private `/admin/` page creates and revokes individual MCP client tokens. It does not expose an MCP endpoint yet. Tokens are shown only once; store them in a password manager. D1 stores only SHA-256 hashes. Revoking one token does not change others.
+The private `/admin/` page creates and revokes individual MCP client tokens. Tokens are shown only once; store them in a password manager. D1 stores only SHA-256 hashes. Revoking one token does not change others.
+
+## MCP content editing
+
+Connect an MCP client using Streamable HTTP at `https://martinhajek.me/mcp/`, with `Authorization: Bearer <token>` on every request. Create a separate token for the client in `/admin/`. This server uses bearer tokens, not OAuth; the client must support custom authorization headers.
+
+The `content_schema` tool lists the allowed tables, columns and primary keys. `list_content` reads rows, including drafts and private contacts. `upsert_content` inserts complete rows or replaces supplied fields when the insert satisfies database constraints. `update_content` changes selected fields on an existing row; `delete_content` deletes a row and can cascade to its translations or icon. The token table is never exposed. Tool icon data uses base64. Set `blog_posts.published_at` to an ISO timestamp to publish a post, or null for a draft. Add translations in `blog_post_translations` for each language.
+
+Anyone holding an active token can read and change all content, including private contacts and drafts. Keep tokens secret and revoke any token that is no longer needed.
 
 Protect `/admin` and all its subpaths with a Cloudflare Access self-hosted application. Restrict its policy to your account. The application also verifies the `Cf-Access-Jwt-Assertion` signature, issuer, expiration, and application audience; a missing or invalid assertion denies access. Configure the following Worker runtime bindings for the deployed Worker (these are not build variables):
 
