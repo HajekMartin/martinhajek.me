@@ -1,8 +1,16 @@
-# martinhajek.me
+<div align="center">
+
+<h1><img src="docs/readme-header.svg" alt="martinhajek.me — a personal website" width="100%"></h1>
+
+**A personal space for experience, ideas, and useful discoveries.**
+
+[Visit the website](https://martinhajek.me) · [Czech](https://martinhajek.me/cs/) · [English](https://martinhajek.me/en/)
+
+</div>
+
+---
 
 Martin Hájek's personal website. It includes an introduction, a work experience timeline, a collection of tools and interesting projects, a blog, and a contact page with a LinkedIn link and contact form draft.
-
-**Production:** [martinhajek.me](https://martinhajek.me)
 
 The site is available in Czech and English. The root URL selects a language based on the browser preference; the language switch keeps visitors on the corresponding page.
 
