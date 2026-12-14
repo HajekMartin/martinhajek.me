@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+  <title id="title">martinhajek.me</title>
+  <desc id="desc">A personal website, framed by green geometric shapes.</desc>
+  <rect width="1200" height="300" rx="20" fill="#090909"/>
+  <path d="M0 50h58c32 0 50 18 50 50v200H0z" fill="#174d27"/>
+  <path d="M0 102h35c28 0 44 16 44 44v154H0z" fill="#318d49"/>
+  <path d="M0 160h20c22 0 34 12 34 34v106H0z" fill="#66e36f"/>
+  <path d="M1200 50h-58c-32 0-50 18-50 50v200h108z" fill="#174d27"/>
+  <path d="M1200 102h-35c-28 0-44 16-44 44v154h79z" fill="#318d49"/>
+  <path d="M1200 160h-20c-22 0-34 12-34 34v106h54z" fill="#66e36f"/>
+  <text x="600" y="137" text-anchor="middle" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-3">martinhajek<tspan fill="#66e36f">.me</tspan></text>
+  <text x="600" y="187" text-anchor="middle" fill="#a0a0a2" font-family="Inter, Arial, sans-serif" font-size="21">A personal website</text>
+</svg>
