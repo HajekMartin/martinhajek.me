@@ -128,3 +128,16 @@ Production is deployed from the `main` branch through Cloudflare Workers Builds.
 Previews use a separate test D1 database and their own `D1_DATABASE_ID` value. The preview command does not apply migrations automatically; the preview database must be initialized beforehand.
 
 `wrangler.jsonc` is a versioned template using JSON syntax. The `cf:config` script inserts the ID from the environment or `.env` into the Git-ignored `wrangler.generated.json`. The build creates the final `dist/server/wrangler.json` configuration used for deployment. The actual database ID, local configuration, and credentials must not be committed to Git.
+
+## MCP token administration
+
+The private `/admin/` page creates and revokes individual MCP client tokens. It does not expose an MCP endpoint yet. Tokens are shown only once; store them in a password manager. D1 stores only SHA-256 hashes. Revoking one token does not change others.
+
+Protect `/admin` and all its subpaths with a Cloudflare Access self-hosted application. Restrict its policy to your account. The application also verifies the `Cf-Access-Jwt-Assertion` signature, issuer, expiration, and application audience; a missing or invalid assertion denies access. Configure the following Worker runtime bindings for the deployed Worker (these are not build variables):
+
+- `ACCESS_TEAM_DOMAIN`: the Zero Trust team domain, for example `your-team.cloudflareaccess.com`, without `https://`.
+- `ACCESS_AUD`: the Application Audience (AUD) tag from the Access application's overview.
+
+Set these in the Cloudflare dashboard as Worker variables, or as Worker secrets with `npx wrangler secret put ACCESS_TEAM_DOMAIN` and `npx wrangler secret put ACCESS_AUD`. The `secret put` command deploys a new Worker version. Apply the D1 migration as part of deployment. Verify the Access policy covers both `/admin` and every `/admin/` subpath, including any direct Worker routes, and test unauthenticated access from a private browser window. The application rejects access if the runtime bindings are absent. Do not put an MCP client bearer token in these settings.
+
+For local development, add the same variables to the ignored `.env` file. A local request without a valid Access assertion is denied; do not disable verification in production. Test signed assertions with `npm test`.
