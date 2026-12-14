@@ -141,14 +141,6 @@ Previews use a separate test D1 database and their own `D1_DATABASE_ID` value. T
 
 The private `/admin/` page creates and revokes individual MCP client tokens. Tokens are shown only once; store them in a password manager. D1 stores only SHA-256 hashes. Revoking one token does not change others.
 
-## MCP content editing
-
-Connect an MCP client using Streamable HTTP at `https://martinhajek.me/mcp/`, with `Authorization: Bearer <token>` on every request. Create a separate token for the client in `/admin/`. This server uses bearer tokens, not OAuth; the client must support custom authorization headers.
-
-The `content_schema` tool lists the allowed tables, columns and primary keys. `list_content` reads rows, including drafts and private contacts. `upsert_content` inserts complete rows or replaces supplied fields when the insert satisfies database constraints. `update_content` changes selected fields on an existing row; `delete_content` deletes a row and can cascade to its translations or icon. The token table is never exposed. Tool icon data uses base64. Set `blog_posts.published_at` to an ISO timestamp to publish a post, or null for a draft. Add translations in `blog_post_translations` for each language.
-
-Anyone holding an active token can read and change all content, including private contacts and drafts. Keep tokens secret and revoke any token that is no longer needed.
-
 Protect `/admin` and all its subpaths with a Cloudflare Access self-hosted application. Restrict its policy to your account. The application also verifies the `Cf-Access-Jwt-Assertion` signature, issuer, expiration, and application audience; a missing or invalid assertion denies access. Configure the following Worker runtime bindings for the deployed Worker (these are not build variables):
 
 - `ACCESS_TEAM_DOMAIN`: the Zero Trust team domain, for example `your-team.cloudflareaccess.com`, without `https://`.
@@ -159,3 +151,39 @@ Set these in the Cloudflare dashboard as Worker variables, or as Worker secrets 
 The Wrangler configuration sets `keep_vars: true` so deployments retain dashboard-managed plaintext variables. Secrets are retained separately. Check the deployed version's bindings after deployment. Worker logs contain structured `ACCESS_*` events with presence and format flags, JWKS and signature status, and safe error type and code. `audienceFormatValid` is a diagnostic hint, not an authorization check. Claim checks run after signature verification and stop at the first error; an unchecked claim is not a successful check. Do not log or share JWTs, cookies, or bearer tokens. View the events under Workers & Pages ? the Worker ? Logs ? Live.
 
 For local development, add the same variables to the ignored `.env` file. A local request without a valid Access assertion is denied; do not disable verification in production. Test signed assertions with `npm test`.
+
+## MCP content editing
+
+Connect an MCP client using Streamable HTTP at `https://martinhajek.me/mcp/`, with `Authorization: Bearer <token>` on every request. Create a separate token for the client in `/admin/`. This server uses bearer tokens, not OAuth; the client must support custom authorization headers.
+
+### MCP tools
+
+| Tool | Arguments | Purpose |
+| --- | --- | --- |
+| `content_schema` | None | List the allowed tables, columns and primary keys. |
+| `list_content` | `table`, optional `limit` and `offset` | Read rows ordered by primary key, including drafts and private contacts. `limit` defaults to 50 and ranges from 1 to 100. `offset` defaults to 0. |
+| `upsert_content` | `table`, `values` | Insert a row or update the supplied fields on a primary-key conflict. The values must also satisfy the database's insert constraints for an existing row. |
+| `update_content` | `table`, `keys`, `values` | Update selected non-key fields on an existing row. Supply every primary-key field in `keys`. |
+| `delete_content` | `table`, `keys` | Delete a row by its complete primary key. Database cascades can also delete related translations or icons. |
+
+The editable tables are `blog_posts`, `blog_post_translations`, `tools`, `tool_icons`, `contact_methods`, `contact_method_translations`, `work_experiences` and `work_experience_translations`. The token table is not exposed. Call `content_schema` for the available columns and keys. For `tool_icons`, send and receive `data` as base64; decoded images are limited to 256 KiB.
+
+These are MCP tool arguments, not standalone HTTP requests. For example, call `list_content` with:
+
+```json
+{ "table": "tools", "limit": 20, "offset": 0 }
+```
+
+To change an existing contact, call `update_content` with:
+
+```json
+{ "table": "contact_methods", "keys": { "id": "email" }, "values": { "value": "hello@example.com" } }
+```
+
+To publish a blog post, create the `blog_posts` row and its translations with `upsert_content`. Set `published_at` to an ISO timestamp, or to `null` for a draft. Add a row in `blog_post_translations` for each supported language. For an existing draft, call `update_content` with:
+
+```json
+{ "table": "blog_posts", "keys": { "id": "my-post" }, "values": { "published_at": "2026-12-14T12:00:00Z" } }
+```
+
+Anyone holding an active token can read and change all content, including private contacts and drafts. Keep tokens secret and revoke any token that is no longer needed.
