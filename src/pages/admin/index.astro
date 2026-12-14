@@ -1,0 +1,53 @@
+﻿---
+import { env } from 'cloudflare:workers';
+import '@fontsource-variable/inter/wght.css';
+import '../../styles/global.css';
+import { createToken, isAllowedMutation, verifyAccess } from '../../lib/mcp-tokens.mjs';
+
+export const prerender = false;
+const config = env as typeof env & { ACCESS_TEAM_DOMAIN?: string; ACCESS_AUD?: string };
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+const authorized = await verifyAccess(Astro.request, config.ACCESS_TEAM_DOMAIN, config.ACCESS_AUD);
+if (!authorized) return new Response('Forbidden', { status: 403, headers: { 'Cache-Control': 'no-store' } });
+let createdToken = '';
+let message = '';
+let error = '';
+try {
+  if (Astro.request.method === 'POST') {
+    if (!isAllowedMutation(Astro.request)) return new Response('Forbidden', { status: 403, headers: { 'Cache-Control': 'no-store' } });
+    const data = await Astro.request.formData();
+    const action = data.get('action');
+    if (action === 'create') {
+      const name = String(data.get('name') ?? '').trim();
+      if (!name || name.length > 100) error = 'Zadejte název o délce 1 až 100 znaků.';
+      else {
+        const created = await createToken();
+        await env.martinhajek_me.prepare('INSERT INTO mcp_tokens (id, name, token_hash, created_at) VALUES (?, ?, ?, ?)').bind(crypto.randomUUID(), name, created.hash, new Date().toISOString()).run();
+        createdToken = created.token;
+      }
+    } else if (action === 'revoke') {
+      const id = String(data.get('id') ?? '');
+      await env.martinhajek_me.prepare('UPDATE mcp_tokens SET revoked_at = ? WHERE id = ? AND revoked_at IS NULL').bind(new Date().toISOString(), id).run();
+      message = 'Token byl zrušen.';
+    } else { Astro.response.status = 400; error = 'Neplatný požadavek.'; }
+  } else if (Astro.request.method !== 'GET') {
+    return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, POST', 'Cache-Control': 'no-store' } });
+  }
+} catch { Astro.response.status = 503; error = 'Operaci se nepodařilo dokončit. Zkuste to znovu.'; }
+let tokens: { id: string; name: string; created_at: string; revoked_at: string | null }[] = [];
+try { tokens = (await env.martinhajek_me.prepare('SELECT id, name, created_at, revoked_at FROM mcp_tokens ORDER BY created_at DESC').all<typeof tokens[number]>()).results; }
+catch { Astro.response.status = 503; error = 'Tokeny se nepodařilo načíst.'; }
+---
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Správa MCP tokenů</title></head>
+<body><header class="admin-header"><a href="/">martinhajek.me</a></header><main class="admin-main">
+  <h1>Správa MCP tokenů</h1><p>Pro každého klienta vytvořte samostatný token.</p>
+  {error && <p class="notice" role="alert">{error}</p>}{message && <p class="notice" role="status">{message}</p>}
+  {createdToken && <section class="token-result" aria-labelledby="new-token"><h2 id="new-token">Nový token</h2><p>Uložte si ho nyní. Znovu ho nelze zobrazit.</p><code>{createdToken}</code></section>}
+  <section><h2>Vytvořit token</h2><form method="post"><input type="hidden" name="action" value="create" /><label for="name">Název klienta</label><div class="create-row"><input id="name" name="name" required maxlength="100" placeholder="Například Codex" /><button type="submit">Vytvořit token</button></div></form></section>
+  <section><h2>Tokeny</h2>{tokens.length === 0 ? <p>Zatím nemáte žádné tokeny.</p> : <ul class="token-list">{tokens.map((token) => <li><div><strong>{token.name}</strong><span>Vytvořen: {token.created_at.slice(0, 10)} · {token.revoked_at ? 'Zrušen' : 'Aktivní'}</span></div>{!token.revoked_at && <form method="post"><input type="hidden" name="action" value="revoke" /><input type="hidden" name="id" value={token.id} /><button class="secondary" type="submit">Zrušit token</button></form>}</li>)}</ul>}</section>
+</main></body></html>
+<style>
+.admin-header{background:#19191c;padding:24px max(24px,calc((100vw - 1080px)/2));font-size:20px}.admin-main{width:min(800px,calc(100% - 48px));margin:72px auto 120px}.admin-main h1{font-size:clamp(38px,7vw,64px)}.admin-main>p,section p{color:#aaa;line-height:1.6;margin-top:16px}.admin-main section{border-top:1px solid #303033;margin-top:48px;padding-top:32px}.admin-main h2{font-size:26px;font-weight:550}.admin-main form{margin-top:24px}.admin-main label{display:block;margin-bottom:10px}.create-row{display:flex;gap:12px}.admin-main input:not([type=hidden]){background:#19191c;color:white;border:1px solid #646468;border-radius:4px;padding:14px;font:inherit;min-width:0;flex:1}.admin-main button{border:0;border-radius:999px;background:white;color:#111;padding:14px 24px;font:inherit;cursor:pointer}.admin-main button.secondary{background:transparent;color:white;border:1px solid #646468}.admin-main :is(button,input):focus-visible{outline:2px solid #66e36f;outline-offset:3px}.token-list{padding:0;list-style:none}.token-list li{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;border-bottom:1px solid #303033}.token-list span{display:block;color:#aaa;margin-top:8px;font-size:14px}.token-list form{margin:0}.token-result code{display:block;overflow-wrap:anywhere;margin-top:20px;padding:16px;background:#19191c}.notice{color:#fff!important}@media(max-width:600px){.admin-main{margin-top:48px}.create-row{flex-direction:column}.token-list li{align-items:flex-start;flex-direction:column}}
+</style>
