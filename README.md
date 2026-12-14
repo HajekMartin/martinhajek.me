@@ -2,7 +2,7 @@
 
 <h1><img src="docs/readme-header.svg" alt="martinhajek.me — a personal website" width="100%"></h1>
 
-**A personal space for experience, ideas, and useful discoveries.**
+**A little corner of the web for experience, ideas, and useful discoveries. ✨**
 
 [Visit the website](https://martinhajek.me) · [Czech](https://martinhajek.me/cs/) · [English](https://martinhajek.me/en/)
 
@@ -10,11 +10,25 @@
 
 ---
 
-Martin Hájek's personal website. It includes an introduction, a work experience timeline, a collection of tools and interesting projects, a blog, and a contact page with a LinkedIn link and contact form draft.
+Welcome to Martin Hájek's personal website! Take a look around:
 
-The site is available in Czech and English. The root URL selects a language based on the browser preference; the language switch keeps visitors on the corresponding page.
+- 🧭 **Experience** — follow the work timeline.
+- 🧰 **Tools** — explore useful tools and interesting projects.
+- ✍️ **Blog** — read ideas and discoveries.
+- 💬 **Contact** — find a LinkedIn link and a contact form draft.
 
-## Technology
+The site speaks Czech and English. The root URL picks a language from your browser preference, and the language switch keeps you on the matching page.
+
+## 🗺️ Find your way
+
+- [Technology](#-technology)
+- [Local development](#-local-development)
+- [Database and migrations](#-database-and-migrations)
+- [Deployment](#-deployment)
+- [MCP token administration](#-mcp-token-administration)
+- [MCP content editing](#-mcp-content-editing)
+
+## 🛠️ Technology
 
 Page illustrations use simple, content-related geometric motifs: milestones for experience, a toolbox for tools, an article for the blog, and speech bubbles for contact. They share the site's green and teal palette and scale down on small screens.
 
@@ -23,11 +37,11 @@ Page illustrations use simple, content-related geometric motifs: milestones for 
 - Cloudflare D1 for work experience, translations, tools, icons, and blog posts.
 - Wrangler for configuration, database migrations, and deployment.
 
-The home page is generated at build time. Experience, tools, blog posts, and contact details are loaded from D1 on each request, so content changes do not require a new build. The contact form does not send messages yet.
+The home page is generated at build time. Experience, tools, blog posts, and contact details are loaded from D1 on each request, so content changes do not require a new build. The contact form is still a draft and does not send messages yet.
 
-## Local development
+## 🚀 Local development
 
-Node.js 22.23.4 or newer is required. The project's Node.js version is specified in `.nvmrc`.
+Ready to run the site? You need Node.js 22.23.4 or newer. The project version is specified in `.nvmrc`.
 
 ```sh
 npm ci
@@ -51,7 +65,7 @@ Local development uses a separate database in `.wrangler/state`. The Czech versi
 | `npm run preview` | Preview the built site locally with D1 |
 | `npm run deploy:check` | Build and check deployment without publishing |
 
-## Database and migrations
+## 🗃️ Database and migrations
 
 Contact details live in `contact_methods`, with localized labels and display text in `contact_method_translations`. Only rows with `is_public = 1` appear on the website. Add a translation for each supported locale and set `sort_order` to control the list. GitHub and LinkedIn icons are rendered inline, alongside generic email and phone icons.
 
@@ -120,7 +134,7 @@ npm run db:migrate:local
 
 The production deployment applies pending migrations before publishing the Worker. If a migration fails, deployment stops.
 
-## Deployment
+## ☁️ Deployment
 
 Production is deployed from the `main` branch through Cloudflare Workers Builds. Configure the `martinhajek-me` Worker's build settings:
 
@@ -137,7 +151,7 @@ Previews use a separate test D1 database and their own `D1_DATABASE_ID` value. T
 
 `wrangler.jsonc` is a versioned template using JSON syntax. The `cf:config` script inserts the ID from the environment or `.env` into the Git-ignored `wrangler.generated.json`. The build creates the final `dist/server/wrangler.json` configuration used for deployment. The actual database ID, local configuration, and credentials must not be committed to Git.
 
-## MCP token administration
+## 🔐 MCP token administration
 
 The private `/admin/` page creates and revokes individual MCP client tokens. Tokens are shown only once; store them in a password manager. D1 stores only SHA-256 hashes. Revoking one token does not change others.
 
@@ -152,7 +166,7 @@ The Wrangler configuration sets `keep_vars: true` so deployments retain dashboar
 
 For local development, add the same variables to the ignored `.env` file. A local request without a valid Access assertion is denied; do not disable verification in production. Test signed assertions with `npm test`.
 
-## MCP content editing
+## 🤖 MCP content editing
 
 Connect an MCP client using Streamable HTTP at `https://martinhajek.me/mcp/`, with `Authorization: Bearer <token>` on every request. Create a separate token for the client in `/admin/`. This server uses bearer tokens, not OAuth; the client must support custom authorization headers.
 
