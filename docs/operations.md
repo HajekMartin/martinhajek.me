@@ -54,7 +54,7 @@ erDiagram
 
 Each experience can have Czech and English translations; each tool can have one icon stored as a BLOB. The site uses an initial as a fallback when a tool has no icon. `logo_path` is a legacy field; the site reads icons from `tool_icons`. Wrangler also maintains `d1_migrations` to track applied migrations.
 
-Blog posts use a shared slug and publication date, with a separate title, summary, and plain-text body for each available language. A null publication date marks a draft; future publication dates are hidden until their time arrives. The site only shows articles translated into the selected language. There is no publishing interface yet.
+Blog posts use a shared slug and publication date, with a separate title, summary, and Markdown body for each available language. A null publication date marks a draft; future publication dates are hidden until their time arrives. The site only shows articles translated into the selected language. There is no publishing interface yet.
 
 Tool logos include icons from [Devicon](https://devicon.dev/), [Simple Icons](https://simpleicons.org/), the respective projects, and [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Windows_logo_-_2021.svg). Brand names and logos belong to their respective owners.
 
@@ -128,6 +128,8 @@ To change an existing contact, call `update_content` with:
 ```json
 { "table": "contact_methods", "keys": { "id": "email" }, "values": { "value": "hello@example.com" } }
 ```
+
+Each translation's `body` uses GitHub Flavored Markdown, including tables, task lists, code blocks and images such as `![Description](https://example.com/image.jpg)`. Images must already be hosted at an accessible URL or available on the site; MCP does not upload them. Common embedded HTML is supported, but unsafe elements, attributes and URLs are removed. Exact GitHub rendering and GitHub-specific features are not guaranteed. Existing plain text remains valid Markdown, though text resembling Markdown syntax can render differently.
 
 To publish a blog post, create the `blog_posts` row and its translations with `upsert_content`. Set `published_at` to an ISO timestamp, or to `null` for a draft. Add a row in `blog_post_translations` for each supported language. For an existing draft, call `update_content` with:
 
