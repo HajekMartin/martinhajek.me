@@ -4,7 +4,7 @@
 
 **A little corner of the web for experience, ideas, and useful discoveries. ✨**
 
-[Visit the website](https://martinhajek.me) · [Czech](https://martinhajek.me/cs/) · [English](https://martinhajek.me/en/)
+🌐 [martinhajek.me](https://martinhajek.me) · [Czech](https://martinhajek.me/cs/) · [English](https://martinhajek.me/en/)
 
 </div>
 
