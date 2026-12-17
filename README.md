@@ -16,7 +16,6 @@ Welcome to Martin Hájek's personal website! Take a look around:
 - 🧰 **Tools** — explore useful tools and interesting projects.
 - ✍️ **Blog** — read ideas and discoveries.
 - 💬 **Contact** — find a LinkedIn link and a contact form draft.
-
 - 🌐 **Languages** — Czech and English. The root URL uses your browser preference.
 - 🔄 The language switch keeps you on the matching page.
 
